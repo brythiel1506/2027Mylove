@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170d2b">
+<title>365 nuevos días para amarte</title>
+<style>
+*{box-sizing:border-box}
+:root{--pink:#ffafd0;--gold:#ffe0a0}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:#fff;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#63376f 0%,#281638 46%,#100b20 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.48;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#ffd98a 1px,transparent 1px);background-size:83px 83px,137px 137px;background-position:0 0,35px 50px}
+main{position:relative;z-index:1;max-width:820px;margin:auto;padding:22px 16px 55px}
+.hero{min-height:75vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 12px}
+.eyebrow{font:12px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(2.4rem,9vw,4.7rem);line-height:1.07;color:#ffe4f0;text-shadow:0 0 24px #ff8cbd88;margin:20px 0}
+h2{font-size:1.55rem;color:var(--gold);margin:0 0 15px}
+p{font-size:1.08rem;line-height:1.8;color:#f9edf8}
+.subtitle{max-width:600px}
+#countdown{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:20px 0 28px}
+.time{min-width:67px;padding:11px 8px;border:1px solid #ffffff2b;border-radius:14px;background:#ffffff12}
+.time strong{display:block;font:bold 1.65rem Arial;color:var(--gold)}
+.time span{font:10px Arial;letter-spacing:1px;color:#f7d9ec}
+button{border:0;border-radius:30px;padding:13px 21px;background:linear-gradient(110deg,#ffafd0,#ffe0a0);color:#35152e;font-weight:bold;font-size:15px;cursor:pointer}
+.letter-section{text-align:center;padding:10px 0 30px}
+.envelope-area{display:flex;justify-content:center;align-items:center;min-height:245px;padding:12px}
+.envelope{position:relative;width:min(310px,85vw);height:190px;cursor:pointer;perspective:900px;filter:drop-shadow(0 15px 20px #0005);outline:none}
+.env-back{position:absolute;inset:0;background:#d98eae;border-radius:7px;overflow:hidden}
+.env-back:before,.env-back:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid}
+.env-back:before{left:0;border-width:0 155px 190px 0;border-color:transparent #efb6ce transparent transparent}
+.env-back:after{right:0;border-width:190px 155px 0 0;border-color:#f5c7d8 transparent transparent transparent}
+.env-front{position:absolute;bottom:0;left:0;width:0;height:0;border-style:solid;border-width:0 155px 112px;border-color:transparent transparent #e8a8c2;z-index:4}
+.env-flap{position:absolute;top:0;left:0;width:0;height:0;border-style:solid;border-width:100px 155px 0;border-color:#f7c8d9 transparent transparent;transform-origin:top;transition:transform .85s ease;z-index:5}
+.seal{position:absolute;z-index:6;left:50%;top:53%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#a83d69;color:#ffe5ed;font-size:23px;box-shadow:0 3px 8px #63304788;transition:opacity .3s}
+.letter{position:absolute;z-index:3;left:7%;width:86%;height:160px;bottom:8px;background:#fff5e9;color:#6d3856;border-radius:5px;padding:17px 12px;text-align:center;transition:transform .9s ease .25s;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.letter strong{font-size:1.12rem;color:#9d4c72}
+.letter small{font:11px Arial;color:#966b7d;margin-top:8px}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .letter{transform:translateY(-125px)}
+.envelope.open .seal{opacity:0}
+.tap-hint{font:12px Arial;color:#e6c9e6;margin-top:0}
+#letterContent{display:none;margin:25px auto 0;text-align:left;max-width:680px;padding:28px 23px;background:#fff8f0;color:#55324b;border-radius:18px;box-shadow:0 15px 45px #0004;animation:appear .9s ease both}
+#letterContent h2{color:#a14e75;text-align:center}
+#letterContent p{color:#55324b}
+#letterContent .sign{text-align:right;font-size:1.2rem;color:#a14e75}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.final{margin:38px 0 20px;padding:28px 22px;text-align:center;border:1px solid #ffffff2b;border-radius:23px;background:#ffffff0d}
+#surprise{display:none;margin-top:20px;animation:appear .8s ease both}
+.promise{font-size:1.22rem;color:#ffe3ef;font-style:italic;text-align:center}
+footer{text-align:center;color:#d7bfdc;font-size:14px;padding:28px 5px}
+.spark{position:fixed;z-index:8;pointer-events:none;font-size:22px;animation:rise 2.6s ease-out forwards}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:1}100%{transform:translateY(-75vh) scale(1.8);opacity:0}}
+@media(min-width:650px){#letterContent{padding:38px 45px}.final{padding:38px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<div class="eyebrow">Un nuevo año · Una misma historia</div>
+<h1>365 nuevos días<br>para seguir amándote</h1>
+<p class="subtitle">Para mi princesa hermosa: que este nuevo año nos encuentre soñando, creciendo y eligiéndonos una y otra vez, incluso a la distancia.</p>
+<div id="countdown" aria-live="polite">
+<div class="time"><strong id="days">--</strong><span>DÍAS</span></div>
+<div class="time"><strong id="hours">--</strong><span>HORAS</span></div>
+<div class="time"><strong id="minutes">--</strong><span>MINUTOS</span></div>
+<div class="time"><strong id="seconds">--</strong><span>SEGUNDOS</span></div>
+</div>
+<p>Debajo te espera algo escrito desde mi corazón…</p>
+<button id="musicButton" type="button" onclick="toggleMusic()">♫ Activar música</button>
+<p class="tap-hint">Pulsa el botón mi amor.</p>
+</section>
+
+<section class="letter-section">
+<h2>Una carta para ti, mi princesa 💌</h2>
+<div class="envelope-area">
+<div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir la carta" onclick="openLetter()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLetter()}">
+<div class="env-back"></div>
+<div class="letter"><strong>Para mi princesa hermosa</strong><small>Con todo mi amor · Byron</small></div>
+<div class="env-front"></div>
+<div class="env-flap"></div>
+<div class="seal">♥</div>
+</div>
+</div>
+<div class="tap-hint" id="tapHint">Toca el sobre para abrirlo ✨</div>
+
+<article id="letterContent">
+<h2>Mi amor, feliz Año Nuevo ✨</h2>
+<div class="letter-content">
+    <h2>Mi princesa hermosa ❤️</h2>
+
+    <p>
+        Si pudiera volver al comienzo de nuestra historia,
+        volvería a elegir cada momento que nos trajo hasta aquí.
+        Desde que nos conocimos, cuando apenas éramos amigos,
+        pasando por aquella etapa en la que nos convertimos
+        en mejores amigos, hasta llegar a este hermoso amor
+        que hoy compartimos.
+    </p>
+
+    <p>
+        Quizás en aquel entonces no imaginábamos todo lo que
+        llegaríamos a significar el uno para el otro, pero ahora
+        puedo decirte que conocerte ha sido una de las cosas
+        más bonitas que me ha regalado la vida.
+    </p>
+
+    <p>
+        Quiero que sepas que cuentas conmigo, como desde el
+        primer día. No solamente como tu pareja, sino también
+        como aquella persona que estuvo contigo desde el inicio
+        y que desea seguir acompañándote en cada etapa de tu vida.
+    </p>
+
+    <p>
+        Mi hermosa princesa, eres lo mejor que me ha pasado.
+        No importa cuánto tiempo transcurra, cuántos días pasen
+        o cuántas cosas cambien a nuestro alrededor; lo que
+        siento por ti no desaparecerá.
+    </p>
+
+    <p>
+        Porque si algo tengo claro es que, aunque pasen mil años,
+        mi amor por ti jamás se apagará. Si el tiempo pudiera
+        darme mil vidas, en cada una de ellas quisiera encontrar
+        el camino que me llevara hasta ti.
+    </p>
+
+    <p class="special-message">
+        Te amo hoy, te amaré mañana y te llevaré conmigo
+        por toda la eternidad.
+    </p>
+</div>
+<p class="sign">Con todo mi amor,<br><strong>Byron</strong> ♥</p>
+</article>
+</section>
+
+<section class="final">
+<h2>Una última sorpresa… 💖</h2>
+<button type="button" onclick="showSurprise()">Descubre mi última sorpresa ❤️</button>
+
+<div class="final-surprise" id="surprise" style="display:none">
+    <h2>Hay algo más que quiero decirte... ❤️</h2>
+
+    <p>
+        Sé que no todos los días serán perfectos.
+        Habrá momentos en los que podremos compartir
+        muy poquito tiempo, días en los que la distancia
+        se hará sentir y otros en los que simplemente
+        tendremos que esperar un poquito más para volver
+        a encontrarnos.
+    </p>
+
+    <p>
+        Pero quiero que sepas algo: aun en esos días,
+        seguiré aquí, esperándote con el mismo amor,
+        con paciencia, respeto y una confianza absoluta
+        en ti.
+    </p>
+
+    <p>
+        No me gustan las promesas, mi amor. Por eso no
+        quiero llenarte de ellas. Prefiero decirte una
+        verdad que nace de lo más profundo de mi corazón:
+    </p>
+
+    <p class="eternal-message">
+        Te amo, y mientras exista un lugar para ti en mi
+        mente y en mi corazón, siempre serás esa persona
+        que elegiría una y mil veces.
+    </p>
+
+    <p>
+        Deseo que este nuevo año nos regale la oportunidad
+        de pasar más momentos juntos, de compartir abrazos
+        que ya no tengan que esperar detrás de una pantalla
+        y de vivir ese día en el que finalmente podamos
+        estar uno frente al otro.
+    </p>
+
+    <p>
+        Y si algo deseo por encima de todo, es que cuando
+        llegue ese momento podamos recordar cuánto
+        esperamos para conseguirlo.
+    </p>
+
+    <h3>
+        Aunque pasen mil años, mi amor seguirá encontrando
+        el camino hacia ti. ❤️
+    </h3>
+
+    <p>
+        Feliz Año Nuevo, mi princesa hermosa.
+    </p>
+
+    <p class="signature">
+        Por ti, por nosotros y por todos los años que
+        todavía nos quedan por vivir.<br>
+        — Byron ❤️
+    </p>
+</div>
+<div style="font-size:42px">💗🎆💗</div>
+</div>
+</section>
+<footer>Hecho con amor, para ti. ♥<br>Byron</footer>
+</main>
+
+<audio id="backgroundMusic" loop preload="none">
+  <source src="A Thousand Years.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const target = new Date('2027-01-01T00:00:00');
+
+function updateCountdown() {
+    const diff = target - Date.now();
+
+    if (diff <= 0) {
+        document.getElementById('countdown').innerHTML =
+        '<div class="time"><strong>¡Feliz</strong><span>AÑO NUEVO!</span></div><div class="time"><strong>2027</strong><span>MI AMOR</span></div>';
+        return;
+    }
+
+    const vals = [
+        Math.floor(diff / 86400000),
+        Math.floor(diff / 3600000) % 24,
+        Math.floor(diff / 60000) % 60,
+        Math.floor(diff / 1000) % 60
+    ];
+
+    ['days', 'hours', 'minutes', 'seconds'].forEach((id, i) => {
+        document.getElementById(id).textContent =
+        String(vals[i]).padStart(2, '0');
+    });
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+let opened = false;
+
+function openLetter() {
+    if (opened) return;
+    opened = true;
+
+    document.getElementById('envelope').classList.add('open');
+    document.getElementById('tapHint').textContent =
+    'Un pequeño pedacito de mi corazón está escrito aquí para ti. 💗';
+
+    setTimeout(() => {
+        const c = document.getElementById('letterContent');
+        c.style.display = 'block';
+        c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 850);
+}
+
+async function toggleMusic() {
+    const music = document.getElementById('backgroundMusic');
+    const button = document.getElementById('musicButton');
+
+    if (music.paused) {
+        try {
+            await music.play();
+            button.textContent = '♫ Pausar música';
+        } catch (error) {
+            button.textContent = 'No se pudo reproducir; revisa el archivo';
+        }
+    } else {
+        music.pause();
+        button.textContent = '♫ Continuar música';
+    }
+}
+
+function showSurprise() {
+    document.getElementById('surprise').style.display = 'block';
+
+    for (let i = 0; i < 32; i++) {
+        const s = document.createElement('span');
+        s.className = 'spark';
+        s.textContent = ['✨', '💖', '🎆', '⭐'][i % 4];
+        s.style.left = (Math.random() * 94 + 3) + 'vw';
+        s.style.bottom = '8px';
+
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 2700);
+    }
+}
+</script>
+</body>
+</html>
